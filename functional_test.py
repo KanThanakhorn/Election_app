@@ -8,9 +8,9 @@ class NewVisitorTest(StaticLiveServerTestCase):
 
     def setUp(self):
 
-        Candidate.objects.create(name="อนุ", score=198)
-        Candidate.objects.create(name="ยศ", score=60)
-        Candidate.objects.create(name="นัท", score=120)
+        self.anu = Candidate.objects.create(name="อนุ", score=198)
+        self.yod = Candidate.objects.create(name="ยศ", score=60)
+        self.nut = Candidate.objects.create(name="นัท", score=120)
 
         self.browser = webdriver.Chrome()
         self.browser.implicitly_wait(3) 
@@ -28,24 +28,26 @@ class NewVisitorTest(StaticLiveServerTestCase):
 
         # เดวิดเห็นชื่อผู้สมัคร 3 คน คือ อนุ, ยศ, นัท
 
-        candiate1 = self.browser.find_element(By.ID, 'candidate-name-1')
+        candiate1 = self.browser.find_element(By.ID, f'candidate-name-{self.anu.id}')
         self.assertEqual(candiate1.text, "อนุ")
 
-        candiate2 = self.browser.find_element(By.ID, 'candidate-name-2')
+        candiate2 = self.browser.find_element(By.ID, f'candidate-name-{self.yod.id}')
         self.assertEqual(candiate2.text, "ยศ")
 
-        candiate3 = self.browser.find_element(By.ID, 'candidate-name-3')
+        candiate3 = self.browser.find_element(By.ID, f'candidate-name-{self.nut.id}')
         self.assertEqual(candiate3.text, "นัท")
 
         # เดวิดเห็นคะแนนของอนุมี 198 คะแนน, นัทมี 120 คะแนน และ ยศมี 60 คะแนน
 
-        score1 = self.browser.find_element(By.ID, 'candidate-score-1').text
+        score1 = self.browser.find_element(By.ID, f'candidate-score-{self.anu.id}').text
         self.assertEqual(int(score1), 198)
 
-        score2 = self.browser.find_element(By.ID, 'candidate-score-2').text
+        score2 = self.browser.find_element(By.ID, f'candidate-score-{self.yod.id}').text
         self.assertEqual(int(score2), 60)
 
-        score3 = self.browser.find_element(By.ID, 'candidate-score-3').text
+        score3 = self.browser.find_element(By.ID, f'candidate-score-{self.nut.id}').text
         self.assertEqual(int(score3), 120)
+
+
 
     
