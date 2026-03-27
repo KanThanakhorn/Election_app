@@ -48,6 +48,56 @@ class NewVisitorTest(StaticLiveServerTestCase):
         score3 = self.browser.find_element(By.ID, f'candidate-score-{self.nut.id}').text
         self.assertEqual(int(score3), 120)
 
+class NewVisitorWacthAndVoteTest(StaticLiveServerTestCase):
+
+    def setUp(self):
+
+        self.anu = Candidate.objects.create(name="อนุ", score=80)
+        self.yod = Candidate.objects.create(name="ยศ", score=40)
+        self.nut = Candidate.objects.create(name="นัท", score=90)
+
+        self.browser = webdriver.Chrome()
+        self.browser.implicitly_wait(3) 
+
+    def tearDown(self):
+
+        self.browser.quit()
+
+    def test_user_only_watch_candidate_list(self):
+        
+        self.browser.get(self.live_server_url)
+
+        # คริสเข้าเว็บไซต์ Election 
+        self.assertIn('Election', self.browser.title)
+
+        # คริสเห็นชื่อผู้สมัคร 3 คน คือ อนุ, ยศ, นัท
+
+        candiate1 = self.browser.find_element(By.ID, f'candidate-name-{self.anu.id}')
+        self.assertEqual(candiate1.text, "อนุ")
+
+        candiate2 = self.browser.find_element(By.ID, f'candidate-name-{self.yod.id}')
+        self.assertEqual(candiate2.text, "ยศ")
+
+        candiate3 = self.browser.find_element(By.ID, f'candidate-name-{self.nut.id}')
+        self.assertEqual(candiate3.text, "นัท")
+
+        # คริสเห็นคะแนนของอนุมี 80 คะแนน, นัทมี 90 คะแนน และ ยศมี 40 คะแนน
+
+        score1 = self.browser.find_element(By.ID, f'candidate-score-{self.anu.id}').text
+        self.assertEqual(int(score1), 80)
+
+        score2 = self.browser.find_element(By.ID, f'candidate-score-{self.yod.id}').text
+        self.assertEqual(int(score2), 40)
+
+        score3 = self.browser.find_element(By.ID, f'candidate-score-{self.nut.id}').text
+        self.assertEqual(int(score3), 90)
+
+        # คริสเชียร์อนุสุดใจจึงมองหาปุ่มโหวตเพราะจะไปโหวตให้อนุ
+
+        self.browser.find_element(By.ID, 'vote-btn').click()
+
+        self.assertIn('Vote', self.browser.title)
+
 
 
     
