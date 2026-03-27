@@ -28,9 +28,13 @@ class NewVisitorTest(StaticLiveServerTestCase):
 
         # เดวิดเห็นชื่อผู้สมัคร 3 คน คือ อนุ, ยศ, นัท
 
-        body = self.browser.find_element(By.TAG_NAME, 'body').text
-        self.assertIn("อนุ", body)
-        self.assertIn("ยศ", body)
-        self.assertIn("นัท", body)
+        element1 = self.browser.find_element(By.ID, 'candidate-name-1')
+        self.assertEqual(element1.text, "อนุ")
+
+        element2 = self.browser.find_element(By.ID, 'candidate-name-2')
+        self.assertEqual(element2.text, "ยศ")
+
+        element3 = self.browser.find_element(By.ID, 'candidate-name-3')
+        self.assertEqual(element3.text, "นัท")
 
     
