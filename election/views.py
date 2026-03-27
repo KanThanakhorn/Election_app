@@ -14,5 +14,6 @@ def home_page(request):
 
 def vote_page(request):
 
+    candidates = Candidate.objects.all() # ดึงมาทั้งหมด
     
-    return render(request, vote_path)
+    return render(request, vote_path, {'candidates': candidates})

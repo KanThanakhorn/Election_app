@@ -6,6 +6,29 @@
     <title>Vote</title>
 </head>
 <body>
+
+    <h1>Vote candidates</h1>
     
+    <form>
+
+        {% for c in candidates %}
+            <li>
+                <input type="radio" 
+                    name="candidate_choice"
+                    id="choice-{{ c.id }}" 
+                    value="{{ c.id }}" 
+                    required>
+                <label for="choice-{{ c.id }}" id="label-{{ c.id }}">
+                    {{ c.name }} (คะแนนปัจจุบัน: {{ c.score }})
+                </label>
+            </li>
+            {% empty %}
+
+                <p>No candidates found in database.</p>
+
+            {% endfor %}
+
+    </form>
+
 </body>
 </html>
