@@ -48,6 +48,8 @@ class NewVisitorTest(StaticLiveServerTestCase):
         score3 = self.browser.find_element(By.ID, f'candidate-score-{self.nut.id}').text
         self.assertEqual(int(score3), 120)
 
+        # เดวิดเสียใจเพราะเชียร์นัทแต่กลับโดนอนุแซงขาดรอย จึงปิดเว็บไซต์และกลับไปนอน
+
 class NewVisitorWacthAndVoteTest(StaticLiveServerTestCase):
 
     def setUp(self):
@@ -109,6 +111,18 @@ class NewVisitorWacthAndVoteTest(StaticLiveServerTestCase):
         choice_label3 = self.browser.find_element(By.ID, f'label-{self.nut.id}')
         self.assertIn("นัท", choice_label3.text )
 
-   
+        # คริสกดที่ชื่ออนุ และทำการกดปุ่มโหวต เพื่อทำการโหวต
+
+        self.browser.find_element(By.ID, f'choice-{self.anu.id}').click()
+        self.browser.find_element(By.ID, 'submit-btn').click()
+
+        # คริสกลับมาหน้าผลเลือกตั้งและเห็นว่าคะแนนของอนุเพิ่มมา 1 คะแนน
+
+        self.assertIn('Election', self.browser.title)
+
+        score_anu = self.browser.find_element(By.ID, f'candidate-score-{self.anu.id}').text
+        self.assertEqual(int(score_anu), 81)
+
+        # คริสสวดมนต์ให้อนุชนะ ปิดเว็บไซต์ และกลับไปนอน
 
     
