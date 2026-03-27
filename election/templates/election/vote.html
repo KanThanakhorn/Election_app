@@ -9,8 +9,9 @@
 
     <h1>Vote candidates</h1>
     
-    <form>
-
+    <form action="{% url 'vote' %}" method="POST" >
+        {% csrf_token %}
+        <ul>
         {% for c in candidates %}
             <li>
                 <input type="radio" 
@@ -22,12 +23,15 @@
                     {{ c.name }} (คะแนนปัจจุบัน: {{ c.score }})
                 </label>
             </li>
+        
             {% empty %}
 
                 <p>No candidates found in database.</p>
 
             {% endfor %}
 
+        <input type="submit" id="submit-btn" value="vote">
+        </ul>
     </form>
 
 </body>
