@@ -24,3 +24,10 @@ class HomePageTest(TestCase):
         # เช็กว่ามีคะแนนโชว์ไหม
         self.assertContains(response, 100)
         self.assertContains(response, 50)
+
+class VotePageTest(TestCase):
+    def test_page_title_is_vote(self):
+
+        response = self.client.get(reverse('vote'))
+        
+        self.assertContains(response, "<title>Vote</title>")
