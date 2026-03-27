@@ -20,6 +20,7 @@
             {% for c in candidates %}
             <tr>
                 <td id="candidate-name-{{ c.id }}">{{ c.name }}</td>
+                <td id="candidate-score-{{ c.id }}">{{ c.score }}</td>
 
             </tr>
             {% empty %}
