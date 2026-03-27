@@ -98,6 +98,16 @@ class NewVisitorWacthAndVoteTest(StaticLiveServerTestCase):
 
         self.assertIn('Vote', self.browser.title)
 
+        # คริสเห็นแบบฟอร์มให้เลือกโหวตนายก มีชื่อ อนุ, ยศ และ นัท
+
+        candiate1 = self.browser.find_element(By.ID, f'label-{self.anu.id}')
+        self.assertIn("อนุ", candiate1.text)
+
+        candiate2 = self.browser.find_element(By.ID, f'label-{self.yod.id}')
+        self.assertIn("ยศ", candiate2.text )
+
+        candiate3 = self.browser.find_element(By.ID, f'label-{self.nut.id}')
+        self.assertIn("นัท", candiate3.text )
 
 
     
